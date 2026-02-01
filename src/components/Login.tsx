@@ -1,45 +1,43 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from "react";
+import { handleSubmit } from './helper'
+import "./login.css"
+
 function Login() {
+  const [state, setState] = useState({ username: "", password: "", confim: "", mobileNumber: "", name: "" });
+  const handleState = (value: any, field: any) => {
+    setState((prev) => ({ ...prev, [field]: value }));
+  };    
+  const referArray = useRef<HTMLInputElement[]>([]);
+  useEffect(() => {
+    console.log("re-rendered");
+  });
+  const setRef = useCallback((ref: any) => ref && referArray.current.push(ref), []);
+  return (
+    <div className="container">
+      <div className="login-container">
 
-    const [data, setData] = useState({ name: "", password: "", email: "", number: "" })
+      {/* <input type="text" name="username" id="" onChange={(e) => handleState(e.target.value, "username")} />
+      <input type="text" name="password" id="" onChange={(e) => handleState(e.target.value, "password")} />
+      <input type="text" name="confim" id="" onChange={(e) => handleState(e.target.value, "confirm")} />
+      <input type="text" name="mobileNumber" id="" onChange={(e) => handleState(e.target.value, "mobileNumber")} />
+      <input type="text" name="name" id="" onChange={(e) => handleState(e.target.value, "name")} /> */}
 
-    // eslint-disable-next-line no-unused-vars
-    const handleChange = (e: { target: { name: any; value: any } }) => {
-        const { name, value } = e.target
-        setData({ ...data, [name]: value })
-    }
-    const referArray = useRef([]);
-    useEffect(() => {
-        console.log("re-rendered");
-    });
-    const setRef = useCallback((ref: any) => ref && referArray.current.push(ref), []);
+        <input type="text" name="username" ref={setRef} placeholder="Enter username" className="login-input" />
 
-    return (
-        <>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '200px', margin: '0 auto', marginTop: '50px' }}>
+        <input type="password" name="password" ref={setRef} placeholder="Enter password" className="login-input" />
 
-                {/* <input type="name" placeholder=" Enter name" onChange={handleChange} name='name'/>
-        <input type="password" placeholder="Enter password..." onChange={handleChange} name="password"/>
-        <input type="email" placeholder="Enter email..." onChange={handleChange} name="email"/>
-        <input type="age" placeholder="Enter age..." onChange={handleChange} name="age"/> */}
+        <input type="password" name="confim" ref={setRef} placeholder="Confirm password" className="login-input" />
 
-                <input type="text" name="username" id="" ref={setRef} />
-                <input type="text" name="password" id="" ref={setRef} />
-                <input type="text" name="confim" id="" ref={setRef} />
-                <input type="text" name="mobileNumber" id="" ref={setRef} />
-                <input type="text" name="name" id="" ref={setRef} />
+        <input type="tel" name="mobileNumber" ref={setRef} placeholder="Enter mobile number" className="login-input" />
 
-      <button
-        onClick={() => {
-          console.log(referArray.current);
-        }}
-      >
-        Submit
-      </button>
-            </div>
+        <input type="text" name="name" ref={setRef} placeholder="Enter full name" className="login-input" />
 
-        </>
-    )
+        <button className="login-button" onClick={() => handleSubmit(referArray)}>
+          Submit
+        </button>
+      </div>
+    </div>
+  );
 }
 
-export default Login
+export default Login;
